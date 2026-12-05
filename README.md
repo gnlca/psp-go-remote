@@ -26,7 +26,7 @@ Prefer to build it yourself? See [Build from source](#build-from-source).
 
 ### 2. Start the Mac app
 
-1. Move `PSP Go Remote.app` to `Applications` and open it. The release is not notarized, so the first time right-click it and choose **Open**.
+1. Move `PSP Go Remote.app` to `Applications` and open it. The release is not notarized: if macOS blocks it, open **System Settings → Privacy & Security** and click **Open Anyway** (or run `xattr -dr com.apple.quarantine "/Applications/PSP Go Remote.app"`).
 2. Allow it in **System Settings → Privacy & Security → Accessibility**. It needs this to move the mouse and press keys.
 3. If macOS asks about the local network or the firewall, allow it.
 

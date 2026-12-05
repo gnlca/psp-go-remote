@@ -39,7 +39,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("volume", type=Path)
     parser.add_argument("--host", type=ipaddress.IPv4Address)
-    parser.add_argument("--tunnel", default=None, help="Hostname pubblico Cloudflare Tunnel (es. psp.example.com)")
+    parser.add_argument("--tunnel", default=None, help="Public Cloudflare Tunnel hostname (e.g. psp.example.com)")
     parser.add_argument("--mode", choices=["auto", "tunnel", "lan"], default="auto")
     args = parser.parse_args()
     volume = args.volume.resolve()
@@ -48,7 +48,7 @@ def main():
         parser.error("Seleziona il volume PSP montato, con le cartelle PSP/GAME e PSP/SYSTEM.")
     binary = Path(__file__).resolve().parent / "psp/EBOOT.PBP"
     if not binary.is_file() or binary.read_bytes()[:4] != b"\0PBP":
-        parser.error("Compila prima psp/EBOOT.PBP con PSPSDK.")
+        parser.error("psp/EBOOT.PBP not found: download a release or build it with PSPSDK.")
 
     host = args.host or local_address()
     config = Path.home() / "Library/Application Support/PSP Go Remote/remote.cfg"
@@ -74,7 +74,7 @@ def main():
 
     destination = games / "PSPGOREMOTE"
     if destination.is_dir() and any(destination.iterdir()) and not (destination / "remote.cfg").is_file():
-        parser.error(f"La cartella {destination} esiste già e non è riconoscibile.")
+        parser.error(f"{destination} already exists and is not a PSP Go Remote install.")
     destination.mkdir(exist_ok=True)
     replace_contents(config, settings.encode())
     replace_contents(destination / "remote.cfg", config.read_bytes())
@@ -88,7 +88,7 @@ def main():
         dotfile.unlink(missing_ok=True)
 
     summary = "LAN: ***" + (" · Tunnel: ***" if tunnel else "") + f" · mode={args.mode}"
-    print(f"Installazione verificata in {destination}. {summary}")
+    print(f"Installed and verified in {destination}. {summary}")
 
 
 if __name__ == "__main__":
