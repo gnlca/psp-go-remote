@@ -1,0 +1,8 @@
+*.o
+*.elf
+*.prx
+*.SFO
+EBOOT.PBP
+dist/
+remote.cfg
+.DS_Store
